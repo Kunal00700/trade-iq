@@ -27,12 +27,14 @@ Create an empty private repository (e.g. `trade-iq`) and upload this project's f
 
 1. vercel.com → **Add New → Project** → import the `trade-iq` repository.
 2. Framework preset: **Vite** (detected automatically). Build command `npm run build`, output `dist`.
-3. **Environment Variables** — add from Supabase **Project Settings → API**:
-   - `VITE_SUPABASE_URL` = Project URL
-   - `VITE_SUPABASE_ANON_KEY` = `anon` public key
+3. **Environment Variables** — add from Supabase (**Connect** button, or **Project Settings → API Keys**):
+   - `VITE_SUPABASE_URL` = Project URL (`https://<project-ref>.supabase.co`)
+   - `VITE_SUPABASE_ANON_KEY` = the **Publishable key** (`sb_publishable_…`). It replaces the legacy anon key; a legacy anon key also works.
 4. Click **Deploy**. Open the URL, create your login, add your first account.
 
-The anon key is designed to be public; Row Level Security keeps every user's data private. Never put the `service_role` key in Vercel environment variables that start with `VITE_`.
+The publishable key is designed to be public; Row Level Security keeps every user's data private. Never put the secret key (`sb_secret_…` or legacy `service_role`) in any variable that starts with `VITE_`.
+
+Supabase Free allows 2 active projects and pauses a project after 7 days without activity (resume it from the dashboard).
 
 ## 6. First steps in the app
 
